@@ -45,6 +45,7 @@ import {
   EditorToolbarMargins,
   EditorToolbarParagraphSpace,
   EditorToolbarLineHeight,
+  EditorToolbarListPagination,
   EditorToolbarCorrectCase
 } from "#components";
 
@@ -90,6 +91,11 @@ const tools = [
     component: EditorToolbarLineHeight
   },
   {
+    id: "list_pagination",
+    icon: "i-lucide:list",
+    component: EditorToolbarListPagination
+  },
+  {
     id: "correct_case",
     icon: "i-icon-park-outline:check-correct",
     component: EditorToolbarCorrectCase
@@ -113,7 +119,9 @@ const { t } = useI18n();
 
 const getTooltip = (id: string) => {
   const key = `toolbar.${id}`;
-  return ["file", "correct_case", "font_family", "margins"].includes(id)
+  return ["file", "correct_case", "font_family", "margins", "list_pagination"].includes(
+    id
+  )
     ? t(`${key}.title`)
     : t(key);
 };

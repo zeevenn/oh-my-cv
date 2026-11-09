@@ -101,6 +101,10 @@ toolbar:
     horizontal: 左右
   paragraph_spacing: 段间距
   line_height: 行间距
+  list_pagination:
+    title: 列表分页
+    enabled: 允许列表跨页
+    description: 按列表条目分页，减少页尾空白。关闭时保留整个列表在同一页。
 
 notification:
   save: 保存成功

@@ -1,6 +1,10 @@
 export const REQUIRED_DATA_TYPES = {
   v0: [
     {
+      fields: ["styles.splitLists"],
+      types: ["boolean", "undefined"]
+    },
+    {
       fields: ["name", "markdown", "css", "styles.paper", "styles.themeColor"],
       types: "string"
     },
@@ -20,6 +24,10 @@ export const REQUIRED_DATA_TYPES = {
     }
   ],
   v1: [
+    {
+      fields: ["styles.splitLists"],
+      types: ["boolean", "undefined"]
+    },
     {
       fields: [
         "name",

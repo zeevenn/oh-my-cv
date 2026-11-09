@@ -15,7 +15,8 @@ export const DEFAULT_STYLES = {
     name: "Minion Pro"
   },
   fontSize: 15,
-  paper: "A4"
+  paper: "A4",
+  splitLists: false
 } as ResumeStyles;
 
 export const DEFAULT_MD_CONTENT = `---

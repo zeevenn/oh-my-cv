@@ -13,7 +13,7 @@ import type { ValidStorageJsonData } from "./migrate";
 const setResumeStyles = async (styles: ResumeStyles) => {
   const { setStyle } = useStyleStore();
 
-  for (const [key, value] of Object.entries(styles)) {
+  for (const [key, value] of Object.entries({ splitLists: false, ...styles })) {
     await setStyle(key as keyof ResumeStyles, value);
   }
 };

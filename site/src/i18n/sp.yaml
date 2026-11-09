@@ -101,6 +101,10 @@ toolbar:
     horizontal: Izquierdo & Derecho
   paragraph_spacing: Espaciado de párrafo
   line_height: Espaciado de línea
+  list_pagination:
+    title: Paginación de listas
+    enabled: Permitir listas entre páginas
+    description: Divide las listas entre elementos para reducir el espacio en blanco. Desactívalo para mantener cada lista junta.
 
 notification:
   save: Cambios Guardados

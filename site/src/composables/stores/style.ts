@@ -11,6 +11,7 @@ export type ResumeStyles = {
   fontEN: Font;
   fontSize: number;
   paper: ValidPaperSize;
+  splitLists?: boolean;
 };
 
 export const useStyleStore = defineStore("style", () => {
@@ -31,7 +32,8 @@ export const useStyleStore = defineStore("style", () => {
 
     // update CSS
     // vue-smart-pages will handle margins, height and width
-    if (!["marginV", "marginH"].includes(key)) dynamicCssService.injectToolbar(styles);
+    if (!["marginV", "marginH", "splitLists"].includes(key))
+      dynamicCssService.injectToolbar(styles);
   };
 
   return {

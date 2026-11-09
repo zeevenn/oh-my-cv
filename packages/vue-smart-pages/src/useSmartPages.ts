@@ -42,6 +42,7 @@ export const useSmartPages = (
   size: MaybeRef<PageSize>,
   margins: MaybeRef<PageMargins> = {},
   options: {
+    splitLists?: MaybeRef<boolean>;
     beforeRender?: () => void | Promise<void>;
     afterRender?: () => void | Promise<void>;
     watchThrottledOptions?: WatchThrottledOptions<Readonly<boolean>>;
@@ -71,7 +72,7 @@ export const useSmartPages = (
     if (options.beforeRender) await options.beforeRender();
 
     // Break the page based on the given size and margins
-    breakPage(copy, _size, _margins);
+    breakPage(copy, _size, _margins, toValue(options.splitLists ?? false));
 
     // Replace the original element with the modified copy
     element.innerHTML = copy.innerHTML;
@@ -83,7 +84,11 @@ export const useSmartPages = (
   };
 
   onMounted(render);
-  watchThrottled([size, margins, html], render, options.watchThrottledOptions);
+  watchThrottled(
+    [size, margins, html, () => toValue(options.splitLists ?? false)],
+    render,
+    options.watchThrottledOptions
+  );
 
   return { render };
 };

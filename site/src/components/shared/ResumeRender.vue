@@ -29,6 +29,7 @@ const margins = computed(() => ({
 const html = computed(() => markdownService.renderResume(props.markdown));
 
 const { render } = useSmartPages(target, html, size, margins, {
+  splitLists: computed(() => props.styles.splitLists === true),
   beforeRender: async () => {
     // Wait for the fonts to be loaded
     await googleFontsService.presetObserver(props.styles);

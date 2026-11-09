@@ -5,8 +5,8 @@ const NEW_PAGE_CLASS = "md-it-newpage";
 const _elementHeight = (element: Element) => {
   const style = window.getComputedStyle(element);
 
-  const marginTop = parseInt(style.marginTop) || 0;
-  const marginBottom = parseInt(style.marginBottom) || 0;
+  const marginTop = parseFloat(style.marginTop) || 0;
+  const marginBottom = parseFloat(style.marginBottom) || 0;
 
   return element.clientHeight + marginTop + marginBottom;
 };
@@ -35,28 +35,81 @@ export const setWidthAndMargins = (
 export const breakPage = (
   target: HTMLElement,
   size: PageSize,
-  margins: Required<PageMargins>
+  margins: Required<PageMargins>,
+  splitLists = false
 ) => {
   const maxHeight = size.height - margins.top - margins.bottom;
-  const pages = document.createElement("div");
+  const children = Array.from(target.children);
+  const pages: HTMLElement[] = [];
 
   let accHeight = 0;
-  let page = _createPage(size, margins);
+  let page: HTMLElement;
 
-  Array.from(target.children).forEach((child) => {
+  const newPage = () => {
+    page = _createPage(size, margins);
+    pages.push(page);
+    target.appendChild(page);
+    accHeight = 0;
+  };
+
+  newPage();
+
+  children.forEach((child) => {
+    if (splitLists && child.matches("ul, ol") && child.children.length) {
+      const ordered = child.tagName === "OL";
+      const reversed = child.hasAttribute("reversed");
+      let nextNumber = child.hasAttribute("start")
+        ? Number(child.getAttribute("start"))
+        : reversed
+          ? child.children.length
+          : 1;
+
+      const newList = () => {
+        const list = child.cloneNode(false) as HTMLElement;
+        if (ordered) list.setAttribute("start", String(nextNumber));
+        page.appendChild(list);
+        return list;
+      };
+
+      let list = newList();
+      Array.from(child.children).forEach((item) => {
+        if (ordered && item.hasAttribute("value")) {
+          nextNumber = Number(item.getAttribute("value"));
+        }
+        list.appendChild(item);
+
+        if (
+          accHeight + _elementHeight(list) > maxHeight &&
+          (accHeight > 0 || list.children.length > 1)
+        ) {
+          list.removeChild(item);
+          if (!list.children.length) list.remove();
+          newPage();
+          list = newList();
+          list.appendChild(item);
+        }
+
+        // shortcut: oversized list items stay intact; split their contents if needed.
+        nextNumber += reversed ? -1 : 1;
+      });
+
+      accHeight += _elementHeight(list);
+      child.remove();
+      return;
+    }
+
     const childHeight = _elementHeight(child);
 
-    if (accHeight + childHeight > maxHeight || child.className === NEW_PAGE_CLASS) {
-      pages.appendChild(page);
-
-      accHeight = 0;
-      page = _createPage(size, margins);
+    if (
+      (accHeight > 0 && accHeight + childHeight > maxHeight) ||
+      child.classList.contains(NEW_PAGE_CLASS)
+    ) {
+      newPage();
     }
 
     page.appendChild(child);
     accHeight += childHeight;
   });
 
-  pages.appendChild(page);
-  target.innerHTML = pages.innerHTML;
+  target.replaceChildren(...pages);
 };

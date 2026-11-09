@@ -12,6 +12,7 @@
     "dev:github-oauth-worker": "pnpm --filter=@ohmycv/github-oauth-worker dev",
     "deploy:github-oauth-worker": "pnpm --filter=@ohmycv/github-oauth-worker run deploy",
     "lint": "eslint .",
+    "test": "node --test packages/vue-smart-pages/tests/*.test.mjs site/tests/*.test.mjs",
     "release": "pnpm build:pkg && pnpm build",
     "release:pkg": "pnpm release:pkg:check && pnpm release:pkg:version && pnpm -r publish",
     "release:pkg:check": "pnpm lint && pnpm build:pkg",

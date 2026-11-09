@@ -101,6 +101,10 @@ toolbar:
     horizontal: Left & Right
   paragraph_spacing: Paragraph Spacing
   line_height: Line Spacing
+  list_pagination:
+    title: List Pagination
+    enabled: Allow lists to span pages
+    description: Split lists between items to reduce blank space. Turn off to keep each list together.
 
 notification:
   save: Your changes have been saved
