@@ -23,7 +23,7 @@ export const DEFAULT_MD_CONTENT = `---
 name: Haha Ha
 header:
   - text: |
-      <span style="font-size: 1.2em; font-weight: bold;">Applying for: Cooking Engineer</span>
+      <span class="resume-role">Applying for: Cooking Engineer</span>
   - text: <span class="iconify" data-icon="tabler:phone"></span> (+1) 123-456-7890
     newLine: true
   - text: <span class="iconify" data-icon="tabler:mail"></span> icancook@email.com
@@ -75,7 +75,12 @@ B.Eng. in Salad Engineering
   ~ Microwavesoft
   ~ 07/2021 - Present
 
-- Developed an innovative, versatile cooking methodology applicable across diverse ingredients, incorporating and improving upon recent culinary trends
+### Recipe Development Platform
+
+A shared workflow for developing, testing, and publishing reusable cooking methods.
+
+**Tech stack:** Frython, JavaSauce, GrillHub
+
 - Created a streamlined cream of mushroom soup recipe, achieving results comparable to complex state-of-the-art techniques through a novel mushroom-cutting approach; published in NIPS 2099 (see [~P1])
 - Designed a specialized cooking pan that enhanced research efficiency for team members
 
@@ -96,7 +101,6 @@ B.Eng. in Salad Engineering
 - Developed an innovative mapo tofu consumption framework utilizing a spoon-chopstick combination
 - Engineered a filtering method for tofu dataset creation, inspired by bean grinding techniques
 - Established two new metrics for evaluating eating plan novelty and diversity
-- Significantly surpassed existing methods and baselines in diversity, novelty, and coherence
 
 
 **Research Chef Intern**
@@ -105,7 +109,6 @@ B.Eng. in Salad Engineering
 
 - Designed two novel sandwiches by repurposing breads and meat from traditional bacon cheeseburgers, maximizing resource efficiency
 - Leveraged structure duality to boost cooking speed for two complementary tasks based on shared ingredients
-- Surpassed strong baselines on QWE'15 and ASDF'14 dataset
 
 
 ## Awards and Honors
@@ -158,15 +161,54 @@ ${PREVIEW_SELECTOR} h1 {
   font-size: 2.13em;
 }
 
-${PREVIEW_SELECTOR} h2,
-${PREVIEW_SELECTOR} h3 {
+${PREVIEW_SELECTOR} h2 {
   margin-bottom: 5px;
   font-size: 1.2em;
-}
-
-${PREVIEW_SELECTOR} h2 {
   border-bottom-style: solid;
   border-bottom-width: 1px;
+}
+
+/* Project Headings */
+
+${PREVIEW_SELECTOR} h3 {
+  margin: 0.45em 0 0.15em;
+  font-size: 1em;
+}
+
+/* Override the theme color applied by the toolbar. */
+
+${PREVIEW_SELECTOR}.resume-render h3 {
+  color: inherit;
+}
+
+/* Keep the first project close to its company row. */
+
+${PREVIEW_SELECTOR} dl + h3 {
+  margin-top: 0.25em;
+}
+
+${PREVIEW_SELECTOR} h4 {
+  margin: 0.3em 0 0.2em;
+  font-size: 1em;
+  line-height: 1.3;
+  font-weight: bold;
+}
+
+/* Project Descriptions & Spacing */
+
+${PREVIEW_SELECTOR} p + p {
+  margin-top: 0.2em;
+}
+
+${PREVIEW_SELECTOR} h3 + p,
+${PREVIEW_SELECTOR} h3 + ul,
+${PREVIEW_SELECTOR} h3 + ol {
+  margin-top: 0;
+}
+
+${PREVIEW_SELECTOR} p + ul,
+${PREVIEW_SELECTOR} p + ol {
+  margin-top: 0.15em;
 }
 
 /* Lists */
@@ -222,6 +264,12 @@ ${PREVIEW_SELECTOR} .resume-header h1 {
   text-align: center;
   line-height: 1;
   margin-bottom: 8px;
+}
+
+${PREVIEW_SELECTOR} .resume-role {
+  display: inline-block;
+  font-size: 1.2em;
+  font-weight: bold;
 }
 
 ${PREVIEW_SELECTOR} .resume-header-item:not(.no-separator)::after {
