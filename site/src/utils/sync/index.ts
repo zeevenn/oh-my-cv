@@ -1,5 +1,5 @@
 import * as localForage from "localforage";
-import { isClient } from "@renovamen/utils";
+import { copy, isClient } from "@renovamen/utils";
 import type { StorageChange } from "~/utils/storage";
 import { storageService } from "~/utils/storage";
 import { setResume } from "~/utils/storage/utils";
@@ -26,6 +26,12 @@ const SYNC_DEBOUNCE_MS = 1200;
 const delay = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
 const now = () => Date.now().toString();
+
+const cloneSyncDocument = (doc: GithubSyncDocument): GithubSyncDocument => ({
+  ...doc,
+  data: copy(doc.data),
+  deleted: { ...(doc.deleted ?? {}) }
+});
 
 const generateDeviceId = () => {
   const cryptoId = globalThis.crypto?.randomUUID?.();
@@ -182,13 +188,15 @@ export class GithubSyncService {
     if (!state) return;
 
     const timestamp = now();
+    const deleted = { ...(state.deleted ?? {}) };
 
     if (change.type === "delete") {
-      state.deleted[String(change.resume.id)] = timestamp;
+      deleted[String(change.resume.id)] = timestamp;
     } else if (change.type === "create" || change.type === "update") {
-      delete state.deleted[String(change.resume.id)];
+      delete deleted[String(change.resume.id)];
     }
 
+    state.deleted = deleted;
     state.localUpdatedAt = timestamp;
     await this._saveState(state);
     this._scheduleSync();
@@ -328,7 +336,8 @@ export class GithubSyncService {
       state.gistUrl = gist.html_url;
       state.lastSyncedAt = timestamp;
       state.lastSyncedDocumentUpdatedAt = doc.updated_at;
-      state.baseDocument = doc;
+      state.deleted = { ...(doc.deleted ?? {}) };
+      state.baseDocument = cloneSyncDocument(doc);
       state.conflicts = [];
       await this._saveState(state);
 
@@ -390,8 +399,8 @@ export class GithubSyncService {
 
       state.localUpdatedAt = syncedDoc.updated_at;
       state.lastSyncedDocumentUpdatedAt = syncedDoc.updated_at;
-      state.deleted = mergedDoc.deleted ?? {};
-      state.baseDocument = syncedDoc;
+      state.deleted = { ...(syncedDoc.deleted ?? {}) };
+      state.baseDocument = cloneSyncDocument(syncedDoc);
       state.conflicts = [];
       state.lastSyncedAt = timestamp;
       await this._saveState(state);
@@ -438,8 +447,8 @@ export class GithubSyncService {
 
       state.localUpdatedAt = syncedDoc.updated_at;
       state.lastSyncedDocumentUpdatedAt = syncedDoc.updated_at;
-      state.deleted = syncedDoc.deleted ?? {};
-      state.baseDocument = syncedDoc;
+      state.deleted = { ...(syncedDoc.deleted ?? {}) };
+      state.baseDocument = cloneSyncDocument(syncedDoc);
       state.conflicts = [];
       state.lastSyncedAt = timestamp;
       await this._saveState(state);
